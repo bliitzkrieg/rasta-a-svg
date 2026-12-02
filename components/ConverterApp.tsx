@@ -14,6 +14,7 @@ import { usePreviewUrls } from "@/hooks/usePreviewUrls";
 import { useServiceWorkerCleanup } from "@/hooks/useServiceWorkerCleanup";
 import { downloadAsZip, downloadString } from "@/lib/download";
 import { ACCEPTED_IMAGE_TYPES, baseName, byteLength, formatBytes } from "@/lib/format";
+import { fileNameFromUrl, mimeTypeForLinkedImage, parseAgentParams } from "@/lib/agentLinks";
 import { isLeavingLink } from "@/lib/leaveWarning";
 import { APP_VERSION } from "@/lib/version";
 import { trackEvent } from "@/lib/analytics";
@@ -26,8 +27,14 @@ import type {
   ConversionSettings,
   ExportFormat,
   ExportType,
+  ImageQueueItem,
   PersistedAppState,
 } from "@/types/vector";
+import type {
+  AgentConvertOptions,
+  AgentConvertResult,
+  Png2SvgAgentApi,
+} from "@/types/agentApi";
 import styles from "@/app/page.module.css";
 
 /** Rejects uploads above this size before decoding; decoding a huge PNG can
@@ -69,6 +76,8 @@ export default function ConverterApp({
   const [isDraggingFiles, setIsDraggingFiles] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [settingsPending, setSettingsPending] = useState(false);
+  /** Primary download format from the ?format= deep-link parameter, when set. */
+  const [agentFormat, setAgentFormat] = useState<ExportFormat | null>(null);
 
   usePersistedPreferences(
     appState,
@@ -150,7 +159,7 @@ export default function ConverterApp({
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const onFiles = useCallback(async (incoming: FileList | File[]) => {
+  const onFiles = useCallback(async (incoming: FileList | File[]): Promise<ImageQueueItem[]> => {
     const all = Array.from(incoming);
     const images = all.filter((file) => ACCEPTED_IMAGE_TYPES.includes(file.type));
     const files = images.filter((file) => file.size <= MAX_SOURCE_FILE_BYTES);
@@ -168,7 +177,7 @@ export default function ConverterApp({
       );
     }
     setNotice(problems.length > 0 ? problems.join(" ") : null);
-    if (files.length === 0) return;
+    if (files.length === 0) return [];
 
     await storageReady.current;
     const items = files.map((file) => makeQueueItem(file));
@@ -182,6 +191,7 @@ export default function ConverterApp({
       queue: [...current.queue, ...items],
       selectedId: current.selectedId ?? items[0].id,
     }));
+    return items;
   }, []);
 
   const onTryExample = useCallback(async () => {
@@ -195,6 +205,172 @@ export default function ConverterApp({
       setNotice("Couldn't load the example image. Check your connection and try again.");
     }
   }, [onFiles]);
+
+  // Agent deep link (?image=...&preset=...&format=...): fetch the linked
+  // image once on mount and queue it through the normal path, so it
+  // auto-converts like any upload. The preset and format parameters win
+  // over restored saved settings and the page defaults. This effect is
+  // declared after usePersistedPreferences, so its settings update applies
+  // after the hydration effect in the same mount commit.
+  const deepLinkHandled = useRef(false);
+  useEffect(() => {
+    if (deepLinkHandled.current) return;
+    deepLinkHandled.current = true;
+    const params = parseAgentParams(window.location.search);
+    if (params.preset) {
+      const preset = PRESETS.find((entry) => entry.id === params.preset);
+      if (preset) {
+        setAppState((current) => ({ ...current, settings: preset.settings }));
+      }
+    }
+    if (params.format) setAgentFormat(params.format);
+    const imageUrl = params.imageUrl;
+    if (!imageUrl) return;
+    void (async () => {
+      try {
+        const response = await fetch(imageUrl);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const contentType = response.headers.get("content-type");
+        if (contentType && !contentType.toLowerCase().startsWith("image/")) {
+          throw new Error("Not an image");
+        }
+        const blob = await response.blob();
+        if (blob.size > MAX_SOURCE_FILE_BYTES) {
+          setNotice(
+            "That image is over the 25 MB limit. Images are traced at 1000 px on the long edge, so a smaller copy gives the same result.",
+          );
+          return;
+        }
+        const type = mimeTypeForLinkedImage(imageUrl, contentType) ?? blob.type;
+        await onFiles([new File([blob], fileNameFromUrl(imageUrl), { type })]);
+      } catch {
+        setNotice("Couldn't load the image from that link. Check the URL and try again.");
+      }
+    })();
+  }, [onFiles]);
+
+  // Pending window.PNG2SVG.convert calls, settled when their queue item
+  // finishes (or errors, is removed, or hits the timeout).
+  const agentPending = useRef(
+    new Map<
+      string,
+      {
+        fileName: string;
+        format: ExportFormat;
+        resolve: (result: AgentConvertResult) => void;
+        reject: (error: Error) => void;
+        timer: ReturnType<typeof setTimeout>;
+      }
+    >(),
+  );
+
+  const convertForAgent = useCallback(
+    async (
+      input: File | Blob | string,
+      options?: AgentConvertOptions,
+    ): Promise<AgentConvertResult> => {
+      const format = options?.format ?? "svg";
+      let file: File;
+      if (typeof input === "string") {
+        const response = await fetch(input);
+        if (!response.ok) {
+          throw new Error(`Could not fetch that image (HTTP ${response.status}).`);
+        }
+        const blob = await response.blob();
+        if (blob.size > MAX_SOURCE_FILE_BYTES) {
+          throw new Error("That image is over the 25 MB limit.");
+        }
+        const type =
+          mimeTypeForLinkedImage(input, response.headers.get("content-type")) ?? blob.type;
+        file = new File([blob], fileNameFromUrl(input), { type });
+      } else if (input instanceof File) {
+        file = input;
+      } else {
+        file = new File([input], "image.png", { type: input.type || "image/png" });
+      }
+      if (options?.preset) {
+        const preset = PRESETS.find((entry) => entry.id === options.preset);
+        if (preset) {
+          setAppState((current) => ({ ...current, settings: preset.settings }));
+        }
+      }
+      const items = await onFiles([file]);
+      if (items.length === 0) {
+        throw new Error("That file is not a PNG, JPG, or WebP image under 25 MB.");
+      }
+      const item = items[0];
+      return new Promise<AgentConvertResult>((resolve, reject) => {
+        const timer = setTimeout(() => {
+          agentPending.current.delete(item.id);
+          reject(new Error("Conversion timed out."));
+        }, 120000);
+        agentPending.current.set(item.id, { fileName: item.fileName, format, resolve, reject, timer });
+      });
+    },
+    [onFiles],
+  );
+
+  // Settle pending convert calls when their queue item finishes.
+  useEffect(() => {
+    for (const [id, pending] of Array.from(agentPending.current)) {
+      const item = appState.queue.find((entry) => entry.id === id);
+      const result = results[id];
+      const settle = (fn: () => void) => {
+        clearTimeout(pending.timer);
+        agentPending.current.delete(id);
+        fn();
+      };
+      if (!item) {
+        settle(() =>
+          pending.reject(new Error("The conversion was removed before it finished.")),
+        );
+        continue;
+      }
+      if (item.status === "error") {
+        settle(() => pending.reject(new Error(item.error ?? "Conversion failed.")));
+        continue;
+      }
+      if (item.status === "done" && result) {
+        const name = baseName(pending.fileName);
+        if (pending.format === "svg") {
+          settle(() =>
+            pending.resolve({ format: "svg", fileName: `${name}.svg`, content: result.svg }),
+          );
+        } else {
+          // Narrowed here to eps | dxf; capture it so the narrowing
+          // survives into the settle callback.
+          const exportFormat: "eps" | "dxf" = pending.format;
+          settle(() => {
+            void requestExport(id, exportFormat, result).then(
+              (content) =>
+                pending.resolve({
+                  format: exportFormat,
+                  fileName: `${name}.${exportFormat}`,
+                  content,
+                }),
+              (error) =>
+                pending.reject(error instanceof Error ? error : new Error("Export failed.")),
+            );
+          });
+        }
+      }
+    }
+  }, [appState.queue, results, requestExport]);
+
+  // Expose the client-side agent interface. Conversion runs in this tab's
+  // worker, exactly like a manual upload; there is no server endpoint.
+  useEffect(() => {
+    const api: Png2SvgAgentApi = { version: APP_VERSION, convert: convertForAgent };
+    window.PNG2SVG = api;
+    return () => {
+      delete window.PNG2SVG;
+      for (const [id, pending] of agentPending.current) {
+        clearTimeout(pending.timer);
+        agentPending.current.delete(id);
+        pending.reject(new Error("The converter was closed before the conversion finished."));
+      }
+    };
+  }, [convertForAgent]);
 
   // Drop images anywhere on the page.
   useEffect(() => {
@@ -407,8 +583,12 @@ export default function ConverterApp({
 
   const downloadMenu = (size: "default" | "compact") => (
     <DownloadMenu
-      primaryFormat={defaultFormat}
-      primarySize={defaultFormat === "svg" && svgBytes != null ? formatBytes(svgBytes) : undefined}
+      primaryFormat={agentFormat ?? defaultFormat}
+      primarySize={
+        (agentFormat ?? defaultFormat) === "svg" && svgBytes != null
+          ? formatBytes(svgBytes)
+          : undefined
+      }
       disabled={!selectedResult}
       busy={exportBusy}
       onExport={(type) => void onExport(type)}

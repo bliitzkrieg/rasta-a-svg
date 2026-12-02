@@ -38,6 +38,12 @@ const pages: Array<{
     changeFrequency: "monthly",
     lastModified: "2026-09-30",
   },
+  {
+    path: "/guides/for-ai-agents",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    lastModified: "2026-12-02",
+  },
   { path: "/guides/png-vs-svg", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-09-30" },
   {
     path: "/guides/what-is-vectorization",

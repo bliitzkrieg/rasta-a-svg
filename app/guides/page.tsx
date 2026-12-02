@@ -23,6 +23,12 @@ const guides = [
     description: "The basic workflow: drop an image, choose a preset, compare, and download.",
   },
   {
+    href: "/guides/for-ai-agents",
+    title: "Using PNG2SVG.IO as an AI agent",
+    description:
+      "Instructions for AI agents: convert with a deep link, a JavaScript call, or the browser converter. No key, no server API.",
+  },
+  {
     href: "/guides/png-vs-svg",
     title: "PNG vs SVG: what is the difference?",
     description: "Raster pixels versus vector paths, and when each format is the right choice.",
@@ -101,7 +107,7 @@ export default function GuidesPage() {
     <ArticleLayout
       title="Guides"
       lede="Learn how vectorization works and how to get clean SVG, EPS, and DXF files from your images, whether you are cutting vinyl, sending a logo to a printer, or building a website."
-      updated="October 28, 2026"
+      updated="December 2, 2026"
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Guides" },

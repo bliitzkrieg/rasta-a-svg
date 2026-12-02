@@ -30,8 +30,16 @@ Free online PNG to SVG converter. Vectorizes PNG images into clean layered SVG, 
 - PNG to DXF converter: https://png2svg.io/png-to-dxf
 - FAQ: https://png2svg.io/faq
 - Guide: How to convert PNG to SVG: https://png2svg.io/guides/how-to-convert-png-to-svg
+- Guide: Using PNG2SVG.IO as an AI agent: https://png2svg.io/guides/for-ai-agents
 - Guide: PNG vs SVG: https://png2svg.io/guides/png-vs-svg
 - Guide: What is vectorization: https://png2svg.io/guides/what-is-vectorization
 - Guide: Why is my SVG file so big: https://png2svg.io/guides/why-is-my-svg-file-so-big
 - Guide: Transparent PNG to SVG: https://png2svg.io/guides/transparent-png-to-svg
 - Changelog: https://png2svg.io/changelog
+
+## For AI agents
+
+- Full instructions: https://png2svg.io/guides/for-ai-agents
+- Deep link: open https://png2svg.io/?image=<image-url>&preset=<preset>&format=<format> in a browser and the page fetches the image, queues it, and converts it. Preset is one of pixel-perfect, smaller-file, cricut, black-white. Format is svg, eps, or dxf. The image URL must allow cross-origin fetch.
+- JavaScript API: on any page of the site, `await window.PNG2SVG.convert(input, options)` converts a File, Blob, or image URL and resolves with { format, fileName, content }, where content is the SVG, EPS, or DXF text. Options are the same preset and format as the deep link.
+- There is no server API by design, no key, and no account. Everything runs in the browser, files never leave the device, images are traced at 1000 px on the long edge, and the limit is 25 MB.
