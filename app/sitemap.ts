@@ -52,7 +52,7 @@ const pages: Array<{
     lastModified: "2026-09-30",
   },
   { path: "/about", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-10-28" },
-  { path: "/changelog", priority: 0.3, changeFrequency: "monthly", lastModified: "2026-10-28" },
+  { path: "/changelog", priority: 0.3, changeFrequency: "monthly", lastModified: "2026-12-02" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-09-30" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-09-30" },
 ];

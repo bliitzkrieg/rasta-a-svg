@@ -29,7 +29,7 @@ export default function ChangelogPage() {
     <ArticleLayout
       title="Changelog"
       lede="What changed on PNG2SVG.IO and when. The converter and the site are maintained in the open, and this page is updated with every release."
-      updated="October 28, 2026"
+      updated="December 2, 2026"
       crumbs={[{ label: "Home", href: "/" }, { label: "Changelog" }]}
       jsonLd={jsonLd}
       related={[
@@ -45,6 +45,22 @@ export default function ChangelogPage() {
         },
       ]}
     >
+      <h2>December 2, 2026</h2>
+      <ul>
+        <li>
+          Agent interfaces, all client-side: a deep link that converts an
+          image straight from a URL (?image=, with optional preset and
+          format), a <code>window.PNG2SVG.convert</code> call for browser
+          agents, and a{" "}
+          <Link href="/guides/for-ai-agents">new guide for AI agents</Link>{" "}
+          explaining both. No server endpoint, files never leave the device.
+        </li>
+        <li>
+          Agent use is now tracked in analytics, so deep-link and API
+          conversions can be told apart from manual ones.
+        </li>
+      </ul>
+
       <h2>October 28, 2026</h2>
       <ul>
         <li>
