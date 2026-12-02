@@ -236,14 +236,21 @@ export default function ConverterApp({
         }
         const blob = await response.blob();
         if (blob.size > MAX_SOURCE_FILE_BYTES) {
+          trackEvent("agent_deeplink", { status: "error" });
           setNotice(
             "That image is over the 25 MB limit. Images are traced at 1000 px on the long edge, so a smaller copy gives the same result.",
           );
           return;
         }
         const type = mimeTypeForLinkedImage(imageUrl, contentType) ?? blob.type;
-        await onFiles([new File([blob], fileNameFromUrl(imageUrl), { type })]);
+        const items = await onFiles([new File([blob], fileNameFromUrl(imageUrl), { type })]);
+        trackEvent("agent_deeplink", {
+          preset: params.preset ?? "default",
+          format: params.format ?? "svg",
+          status: items.length > 0 ? "loaded" : "error",
+        });
       } catch {
+        trackEvent("agent_deeplink", { status: "error" });
         setNotice("Couldn't load the image from that link. Check the URL and try again.");
       }
     })();
@@ -270,6 +277,11 @@ export default function ConverterApp({
       options?: AgentConvertOptions,
     ): Promise<AgentConvertResult> => {
       const format = options?.format ?? "svg";
+      trackEvent("agent_api_convert", {
+        format,
+        preset: options?.preset ?? "default",
+        input_type: typeof input === "string" ? "url" : input instanceof File ? "file" : "blob",
+      });
       let file: File;
       if (typeof input === "string") {
         const response = await fetch(input);
@@ -299,13 +311,18 @@ export default function ConverterApp({
         throw new Error("That file is not a PNG, JPG, or WebP image under 25 MB.");
       }
       const item = items[0];
-      return new Promise<AgentConvertResult>((resolve, reject) => {
+      const promise = new Promise<AgentConvertResult>((resolve, reject) => {
         const timer = setTimeout(() => {
           agentPending.current.delete(item.id);
           reject(new Error("Conversion timed out."));
         }, 120000);
         agentPending.current.set(item.id, { fileName: item.fileName, format, resolve, reject, timer });
       });
+      void promise.then(
+        () => trackEvent("agent_api_convert_done", { format, status: "done" }),
+        () => trackEvent("agent_api_convert_done", { format, status: "error" }),
+      );
+      return promise;
     },
     [onFiles],
   );
