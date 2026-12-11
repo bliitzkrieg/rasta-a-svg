@@ -53,6 +53,11 @@ const faqs = [
     answer:
       "Usually, after sizing. Open it, check the size and that the shapes look right, and run a test cut on scrap with a new machine or new software. If the artwork is very detailed, try the Smaller file preset for simpler paths.",
   },
+  {
+    question: "How do I convert a PNG to DXF?",
+    answer:
+      "Drop your PNG onto the converter at the top of this page and it traces automatically in your browser. Pick a preset, Black & white for a single-color cut or Smaller file for simpler paths on detailed artwork, then choose DXF from the download menu. The file is ready to open in LightBurn, AutoCAD, or your CAM software, with each color on its own layer.",
+  },
 ];
 
 const jsonLd = [
@@ -79,7 +84,7 @@ export default function PngToDxfPage() {
     <ArticleLayout
       title="Free PNG to DXF Converter"
       lede="Turn PNG images into DXF vector files for laser cutters, CNC machines, and CAD software, with one layer per color. Free, no sign-up, and your files never leave your browser."
-      updated="October 28, 2026"
+      updated="December 11, 2026"
       crumbs={[
         { label: "Home", href: "/" },
         { label: "PNG to DXF" },
@@ -214,6 +219,28 @@ export default function PngToDxfPage() {
         finished size you want, or scale the drawing from a feature whose real
         size you know. A quick test cut on scrap confirms both the size and
         the settings before you commit material.
+      </p>
+      <h2>Importing the DXF into LightBurn</h2>
+      <p>
+        LightBurn is where most of these DXF files end up, so here is the
+        short version of getting from download to cut. Open LightBurn and
+        choose File, then Import, and pick your DXF file, or drag the file
+        straight onto the workspace. The drawing arrives at its traced size
+        in pixel units, so set the width and height to your finished size
+        in the toolbar before anything else. Each color in your image lands
+        on its own layer, and LightBurn maps those colors to its cut layers,
+        so check the layer list and give each layer the right mode, Line
+        for cutting an outline and Fill for engraving a shape, plus the
+        power and speed for your material. Run the Preview to see the cut
+        order and timing, then do a test cut on scrap before the real piece.
+      </p>
+      <p>
+        One thing to watch: DXF only has 255 color codes, so a detailed
+        image with more than 255 layers reuses colors, and two different
+        layers can share one LightBurn cut layer. If your layer list looks
+        shorter than you expected, that is why. Reassign the colors in
+        LightBurn before cutting, and keep the artwork simple with the
+        Smaller file preset if you do not need every detail.
       </p>
       <h2>Tips for cutting-ready DXF files</h2>
       <ul>

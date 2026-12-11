@@ -13,7 +13,7 @@ const pages: Array<{
 }> = [
   { path: "", priority: 1, changeFrequency: "weekly", lastModified: "2026-10-28" },
   { path: "/png-to-eps", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-09-30" },
-  { path: "/png-to-dxf", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-09-30" },
+  { path: "/png-to-dxf", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-11" },
   { path: "/jpg-to-svg", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-09-30" },
   { path: "/image-to-svg", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-09-30" },
   { path: "/svg-for-cricut", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-09-30" },
