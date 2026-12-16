@@ -29,7 +29,7 @@ export default function ChangelogPage() {
     <ArticleLayout
       title="Changelog"
       lede="What changed on PNG2SVG.IO and when. The converter and the site are maintained in the open, and this page is updated with every release."
-      updated="December 2, 2026"
+      updated="December 16, 2026"
       crumbs={[{ label: "Home", href: "/" }, { label: "Changelog" }]}
       jsonLd={jsonLd}
       related={[
@@ -45,6 +45,16 @@ export default function ChangelogPage() {
         },
       ]}
     >
+      <h2>December 16, 2026</h2>
+      <ul>
+        <li>
+          The guessed address /png-to-svg now redirects to the converter on
+          the homepage instead of returning a 404. It sits next to
+          /png-to-eps and /png-to-dxf, so it is the address people and
+          agents try first.
+        </li>
+      </ul>
+
       <h2>December 2, 2026</h2>
       <ul>
         <li>
