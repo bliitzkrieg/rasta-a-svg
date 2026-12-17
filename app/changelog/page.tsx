@@ -58,6 +58,12 @@ export default function ChangelogPage() {
           documents it. Client-side like everything else, no server
           endpoint.
         </li>
+        <li>
+          Agent conversions are deterministic now: with no preset, the
+          deep link and <code>window.PNG2SVG.convert</code> use
+          pixel-perfect, as documented, instead of inheriting whatever
+          settings the page was last left on.
+        </li>
       </ul>
 
       <h2>December 16, 2026</h2>

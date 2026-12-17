@@ -219,8 +219,13 @@ export default function ConverterApp({
     if (deepLinkHandled.current) return;
     deepLinkHandled.current = true;
     const params = parseAgentParams(window.location.search);
-    if (params.preset) {
-      const preset = PRESETS.find((entry) => entry.id === params.preset);
+    if (params.imageUrl) {
+      // No preset in the link means pixel-perfect, as documented. Saved
+      // settings from a human's last visit must not change what an
+      // agent gets.
+      const preset = PRESETS.find(
+        (entry) => entry.id === (params.preset ?? "pixel-perfect"),
+      );
       if (preset) {
         setAppState((current) => ({ ...current, settings: preset.settings }));
       }
@@ -302,11 +307,13 @@ export default function ConverterApp({
       } else {
         file = new File([input], "image.png", { type: input.type || "image/png" });
       }
-      if (options?.preset) {
-        const preset = PRESETS.find((entry) => entry.id === options.preset);
-        if (preset) {
-          setAppState((current) => ({ ...current, settings: preset.settings }));
-        }
+      // No preset means pixel-perfect, as documented, never whatever
+      // settings the page happens to be showing.
+      const preset = PRESETS.find(
+        (entry) => entry.id === (options?.preset ?? "pixel-perfect"),
+      );
+      if (preset) {
+        setAppState((current) => ({ ...current, settings: preset.settings }));
       }
       const items = await onFiles([file]);
       if (items.length === 0) {

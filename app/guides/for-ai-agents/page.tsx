@@ -197,7 +197,8 @@ export default function ForAiAgentsPage() {
         On any page of the site, <code>window.PNG2SVG.convert</code> converts
         an image and resolves with the vector text. It accepts a File, a Blob,
         or an image URL, and it accepts the same presets and formats as the
-        deep link.
+        deep link. With no preset it uses pixel-perfect, regardless of the
+        settings showing in the page.
       </p>
       <pre style={codeStyle}>
         <code>
