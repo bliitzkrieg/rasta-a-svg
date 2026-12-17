@@ -73,7 +73,13 @@ function renderToPixels(
     throw new Error("Canvas is not available in this browser.");
   }
   context.drawImage(img, 0, 0, width, height);
-  return context.getImageData(0, 0, width, height).data;
+  try {
+    return context.getImageData(0, 0, width, height).data;
+  } catch {
+    throw new Error(
+      "That SVG references outside resources, so the browser will not let it be scored.",
+    );
+  }
 }
 
 /** Compare an SVG against a source image, entirely in the browser.
@@ -87,14 +93,29 @@ export async function compareSvgToImage(
   if (typeof svg !== "string" || !svg.includes("<svg")) {
     throw new Error("The first argument must be SVG text.");
   }
-  let imageUrl: string;
-  let revokeImageUrl = false;
+  // Load the source through a blob URL, never straight from its address:
+  // an image drawn from another origin (www versus apex counts) taints
+  // the canvas and getImageData throws. Fetching first also turns a
+  // cross-origin refusal into a clear error instead of a SecurityError.
+  let imageBlob: Blob;
   if (typeof image === "string") {
-    imageUrl = image;
+    let response: Response;
+    try {
+      response = await fetch(image);
+    } catch {
+      throw new Error(
+        "That image could not be fetched. Cross-origin hosts must allow CORS; download the image and pass the file instead.",
+      );
+    }
+    if (!response.ok) {
+      throw new Error(`Could not fetch that image (HTTP ${response.status}).`);
+    }
+    imageBlob = await response.blob();
   } else {
-    imageUrl = URL.createObjectURL(image);
-    revokeImageUrl = true;
+    imageBlob = image;
   }
+  const imageUrl = URL.createObjectURL(imageBlob);
+  const revokeImageUrl = true;
   const svgUrl = URL.createObjectURL(
     new Blob([svg], { type: "image/svg+xml" }),
   );
