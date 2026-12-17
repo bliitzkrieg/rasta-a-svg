@@ -29,7 +29,7 @@ export default function ChangelogPage() {
     <ArticleLayout
       title="Changelog"
       lede="What changed on PNG2SVG.IO and when. The converter and the site are maintained in the open, and this page is updated with every release."
-      updated="December 16, 2026"
+      updated="December 17, 2026"
       crumbs={[{ label: "Home", href: "/" }, { label: "Changelog" }]}
       jsonLd={jsonLd}
       related={[
@@ -45,6 +45,21 @@ export default function ChangelogPage() {
         },
       ]}
     >
+      <h2>December 17, 2026</h2>
+      <ul>
+        <li>
+          Agents can now check their own work:{" "}
+          <code>window.PNG2SVG.compare(svgText, image)</code> renders an SVG
+          at the source image&apos;s size and scores it pixel by pixel,
+          returning the share of pixels matching within 24 per channel,
+          the exact-match share, and the mean absolute error. Convert,
+          compare, and retry with another preset if the score is low. The{" "}
+          <Link href="/guides/for-ai-agents">guide for AI agents</Link>{" "}
+          documents it. Client-side like everything else, no server
+          endpoint.
+        </li>
+      </ul>
+
       <h2>December 16, 2026</h2>
       <ul>
         <li>

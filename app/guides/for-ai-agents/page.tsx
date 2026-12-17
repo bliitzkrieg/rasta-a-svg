@@ -5,7 +5,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { ArticleLayout } from "@/components/ArticleLayout";
 
 const description =
-  "Instructions for AI agents: convert a PNG to SVG with a deep link, a JavaScript call, or the browser converter. Free, no key, no uploads, everything runs in the browser.";
+  "Instructions for AI agents: convert a PNG to SVG with a deep link or a JavaScript call, then score the result against the source image with window.PNG2SVG.compare. Free, no key, no uploads, everything runs in the browser.";
 
 export const metadata: Metadata = {
   title: "Using PNG2SVG.IO as an AI Agent",
@@ -40,6 +40,10 @@ const steps = [
     text: "From any page on png2svg.io, call await window.PNG2SVG.convert(input, options). Pass a File, a Blob, or an image URL, and get back { format, fileName, content } with the SVG, EPS, or DXF text.",
   },
   {
+    name: "Check the result with window.PNG2SVG.compare",
+    text: "Call await window.PNG2SVG.compare(svgText, image) with the SVG text and the source image as a File, Blob, or URL. It renders the SVG at the source size and resolves with { score, exactMatch, meanAbsError, width, height, tolerance }, where score is the share of pixels matching the source within 24 per channel. If the score is below your threshold, convert again with another preset and compare again.",
+  },
+  {
     name: "Use the converter in the browser",
     text: "Open https://png2svg.io, upload a PNG, JPG, or WebP file, and download the SVG, EPS, or DXF. No account, no key, and the file never leaves the device.",
   },
@@ -65,6 +69,11 @@ const faqs = [
     question: "Can I convert more than one image at a time?",
     answer:
       "The deep link and the JavaScript call each handle one image. In the browser, you can queue several images at once and download them all as a ZIP.",
+  },
+  {
+    question: "How do I check whether a conversion is good enough?",
+    answer:
+      "Call window.PNG2SVG.compare(svgText, image) with the SVG text and the source image. It renders the SVG at the source size and returns a score from 0 to 1: the share of pixels matching the source within 24 per channel, the same tolerance the converter uses to measure itself. It also returns the exact-match share and the mean absolute error per channel. A flat logo on the pixel-perfect preset should score close to 1; a photograph traced with a simplified preset will score lower. If the score is below your threshold, convert again with another preset and compare again.",
   },
 ];
 
@@ -212,6 +221,38 @@ const result = await window.PNG2SVG.convert(file);
         It rejects if the input is not a PNG, JPG, or WebP image under 25
         MB, if the conversion fails, or if it takes longer than two minutes.
         The version is available as <code>window.PNG2SVG.version</code>.
+      </p>
+
+      <h2>Check the result: score it against the source</h2>
+      <p>
+        Converting is only half the job. <code>window.PNG2SVG.compare</code>{" "}
+        renders an SVG at the source image&apos;s size and scores it pixel
+        by pixel, so an agent can verify a conversion before accepting it,
+        or pick between presets by number instead of by guess.
+      </p>
+      <pre style={codeStyle}>
+        <code>
+          {`const result = await window.PNG2SVG.convert(file);
+const check = await window.PNG2SVG.compare(result.content, file);
+// check = { score: 0.98, exactMatch: 0.91, meanAbsError: 1.4,
+//           width: 800, height: 600, tolerance: 24 }
+if (check.score < 0.95) {
+  // convert again with another preset and compare again
+}`}
+        </code>
+      </pre>
+      <p>
+        The <code>score</code> is the share of pixels matching the source
+        within 24 per channel, the same tolerance the converter uses to
+        measure itself, so 1 means every pixel is within tolerance.{" "}
+        <code>exactMatch</code> is the share of pixels identical in all four
+        channels, and <code>meanAbsError</code> is the average absolute
+        difference per channel, from 0 for identical to 255. The image can
+        be a File, a Blob, or a URL, and the comparison renders at the
+        source size with the long edge capped at 2000 pixels. It is a
+        pixel-similarity measure, nothing more: a simplified cut file will
+        score lower than a pixel-perfect trace by design, and that can
+        still be the right output for the job.
       </p>
 
       <h2>Method 3: use the converter in the browser</h2>

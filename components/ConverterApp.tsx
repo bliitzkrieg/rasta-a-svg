@@ -15,6 +15,7 @@ import { useServiceWorkerCleanup } from "@/hooks/useServiceWorkerCleanup";
 import { downloadAsZip, downloadString } from "@/lib/download";
 import { ACCEPTED_IMAGE_TYPES, baseName, byteLength, formatBytes } from "@/lib/format";
 import { fileNameFromUrl, mimeTypeForLinkedImage, parseAgentParams } from "@/lib/agentLinks";
+import { compareSvgToImage } from "@/lib/agentCompare";
 import { isLeavingLink } from "@/lib/leaveWarning";
 import { APP_VERSION } from "@/lib/version";
 import { trackEvent } from "@/lib/analytics";
@@ -31,6 +32,7 @@ import type {
   PersistedAppState,
 } from "@/types/vector";
 import type {
+  AgentCompareResult,
   AgentConvertOptions,
   AgentConvertResult,
   Png2SvgAgentApi,
@@ -374,10 +376,31 @@ export default function ConverterApp({
     }
   }, [appState.queue, results, requestExport]);
 
+  const compareForAgent = useCallback(
+    async (
+      svg: string,
+      image: File | Blob | string,
+    ): Promise<AgentCompareResult> => {
+      try {
+        const result = await compareSvgToImage(svg, image);
+        trackEvent("agent_api_compare", { status: "done" });
+        return result;
+      } catch (error) {
+        trackEvent("agent_api_compare", { status: "error" });
+        throw error;
+      }
+    },
+    [],
+  );
+
   // Expose the client-side agent interface. Conversion runs in this tab's
   // worker, exactly like a manual upload; there is no server endpoint.
   useEffect(() => {
-    const api: Png2SvgAgentApi = { version: APP_VERSION, convert: convertForAgent };
+    const api: Png2SvgAgentApi = {
+      version: APP_VERSION,
+      convert: convertForAgent,
+      compare: compareForAgent,
+    };
     window.PNG2SVG = api;
     return () => {
       delete window.PNG2SVG;
@@ -387,7 +410,7 @@ export default function ConverterApp({
         pending.reject(new Error("The converter was closed before the conversion finished."));
       }
     };
-  }, [convertForAgent]);
+  }, [convertForAgent, compareForAgent]);
 
   // Drop images anywhere on the page.
   useEffect(() => {

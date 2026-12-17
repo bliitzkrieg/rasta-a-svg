@@ -42,7 +42,7 @@ const pages: Array<{
     path: "/guides/for-ai-agents",
     priority: 0.7,
     changeFrequency: "monthly",
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-17",
   },
   { path: "/guides/png-vs-svg", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-09-30" },
   {
@@ -52,7 +52,7 @@ const pages: Array<{
     lastModified: "2026-09-30",
   },
   { path: "/about", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-10-28" },
-  { path: "/changelog", priority: 0.3, changeFrequency: "monthly", lastModified: "2026-12-16" },
+  { path: "/changelog", priority: 0.3, changeFrequency: "monthly", lastModified: "2026-12-17" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-09-30" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-09-30" },
 ];
