@@ -29,6 +29,7 @@ export const FOOTER_COLUMNS = [
       { href: "/guides/transparent-png-to-svg", label: "Transparent PNG to SVG" },
       { href: "/svg-for-cricut", label: "SVG files for Cricut" },
       { href: "/logo-to-vector", label: "Convert a logo to vector" },
+      { href: "/guides/for-ai-agents", label: "Using PNG2SVG.IO as an AI agent" },
       { href: "/guides", label: "All guides" },
     ],
   },

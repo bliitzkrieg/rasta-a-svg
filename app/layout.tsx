@@ -49,6 +49,7 @@ const structuredData = {
         "JPG and WebP input",
         "Batch conversion",
         "Runs locally in the browser",
+        "Agent API: convert and score results from JavaScript",
       ],
       screenshot: `${SITE_URL}/og-image.png?v=2`,
       description: siteDescription,

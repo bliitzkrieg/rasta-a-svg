@@ -26,7 +26,7 @@ const guides = [
     href: "/guides/for-ai-agents",
     title: "Using PNG2SVG.IO as an AI agent",
     description:
-      "Instructions for AI agents: convert with a deep link, a JavaScript call, or the browser converter. No key, no server API.",
+      "Instructions for AI agents: convert with a deep link or a JavaScript call, then score the result against the source with window.PNG2SVG.compare. No key, no server API.",
   },
   {
     href: "/guides/png-vs-svg",
