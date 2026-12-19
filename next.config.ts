@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Same idea for the other obvious guesses: the full spelling of
+      // jpg, the plain-English convert address, the vector synonym, and
+      // the bare Cricut name. Each lands on the real page, not a 404.
+      { source: "/jpeg-to-svg", destination: "/jpg-to-svg", permanent: true },
+      { source: "/convert-png-to-svg", destination: "/", permanent: true },
+      { source: "/png-to-vector", destination: "/", permanent: true },
+      { source: "/cricut", destination: "/svg-for-cricut", permanent: true },
     ];
   },
   async headers() {

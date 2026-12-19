@@ -29,7 +29,7 @@ export default function ChangelogPage() {
     <ArticleLayout
       title="Changelog"
       lede="What changed on PNG2SVG.IO and when. The converter and the site are maintained in the open, and this page is updated with every release."
-      updated="December 17, 2026"
+      updated="December 19, 2026"
       crumbs={[{ label: "Home", href: "/" }, { label: "Changelog" }]}
       jsonLd={jsonLd}
       related={[
@@ -45,6 +45,16 @@ export default function ChangelogPage() {
         },
       ]}
     >
+      <h2>December 19, 2026</h2>
+      <ul>
+        <li>
+          More guessed addresses now land on the real page instead of a
+          404: /jpeg-to-svg goes to the JPG converter, /convert-png-to-svg
+          and /png-to-vector go to the converter on the homepage, and
+          /cricut goes to the Cricut page.
+        </li>
+      </ul>
+
       <h2>December 17, 2026</h2>
       <ul>
         <li>
