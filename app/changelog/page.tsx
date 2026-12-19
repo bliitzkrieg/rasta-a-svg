@@ -53,6 +53,12 @@ export default function ChangelogPage() {
           and /png-to-vector go to the converter on the homepage, and
           /cricut goes to the Cricut page.
         </li>
+        <li>
+          Addresses search results were showing now land on the real pages
+          too: /tools/png-to-svg goes to the converter, /blog goes to the
+          guides, and the two old /blog guide addresses go to the matching
+          guides.
+        </li>
       </ul>
 
       <h2>December 17, 2026</h2>

@@ -19,6 +19,21 @@ const nextConfig: NextConfig = {
       { source: "/convert-png-to-svg", destination: "/", permanent: true },
       { source: "/png-to-vector", destination: "/", permanent: true },
       { source: "/cricut", destination: "/svg-for-cricut", permanent: true },
+      // Addresses Search Console surfaces while they 404 (Dec 19:
+      // /tools/png-to-svg 48 imp, /blog/png-to-svg-guide 33 at pos 10.4,
+      // /blog/svg-to-png-guide 31 at pos 9.8): land on the real pages.
+      { source: "/tools/png-to-svg", destination: "/", permanent: true },
+      { source: "/blog", destination: "/guides", permanent: true },
+      {
+        source: "/blog/png-to-svg-guide",
+        destination: "/guides/how-to-convert-png-to-svg",
+        permanent: true,
+      },
+      {
+        source: "/blog/svg-to-png-guide",
+        destination: "/guides/png-vs-svg",
+        permanent: true,
+      },
     ];
   },
   async headers() {
