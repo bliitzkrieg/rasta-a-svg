@@ -34,6 +34,26 @@ const nextConfig: NextConfig = {
         destination: "/guides/png-vs-svg",
         permanent: true,
       },
+      // More addresses Search Console surfaces while they 404 (Dec 20,
+      // 28 days: /convert 63 imp, /convert/png-to-svg 49 with 1 click,
+      // /api-docs 11 with 1 click at position 4.5, /pricing 21, plus
+      // the other /convert/* variants below). Each lands on the real
+      // page that matches the intent. The /convert/* catch-all after
+      // them is preventive, for variants Google has not shown yet.
+      { source: "/convert", destination: "/", permanent: true },
+      { source: "/convert/png-to-svg", destination: "/", permanent: true },
+      { source: "/convert/jpg-to-svg", destination: "/jpg-to-svg", permanent: true },
+      { source: "/convert/webp-to-svg", destination: "/image-to-svg", permanent: true },
+      { source: "/convert/logo-to-svg", destination: "/logo-to-vector", permanent: true },
+      {
+        source: "/convert/png-to-svg-with-transparent-background",
+        destination: "/guides/transparent-png-to-svg",
+        permanent: true,
+      },
+      { source: "/convert/svg-to-png", destination: "/guides/png-vs-svg", permanent: true },
+      { source: "/convert/:path*", destination: "/", permanent: true },
+      { source: "/api-docs", destination: "/guides/for-ai-agents", permanent: true },
+      { source: "/pricing", destination: "/faq", permanent: true },
     ];
   },
   async headers() {
