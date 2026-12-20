@@ -48,11 +48,10 @@ export default function ChangelogPage() {
       <h2>December 20, 2026</h2>
       <ul>
         <li>
-          More addresses search results were showing now land on the real
-          pages instead of a 404: the /convert addresses go to the
-          matching converter pages, /api-docs goes to the guide for AI
-          agents, and /pricing goes to the FAQ, since the converter is
-          free.
+          More guessed addresses now land on the real pages instead of a
+          404: the /convert addresses go to the matching converter
+          pages, /api-docs goes to the guide for AI agents, and /pricing
+          goes to the FAQ, since the converter is free.
         </li>
       </ul>
 

@@ -34,12 +34,11 @@ const nextConfig: NextConfig = {
         destination: "/guides/png-vs-svg",
         permanent: true,
       },
-      // More addresses Search Console surfaces while they 404 (Dec 20,
-      // 28 days: /convert 63 imp, /convert/png-to-svg 49 with 1 click,
-      // /api-docs 11 with 1 click at position 4.5, /pricing 21, plus
-      // the other /convert/* variants below). Each lands on the real
-      // page that matches the intent. The /convert/* catch-all after
-      // them is preventive, for variants Google has not shown yet.
+      // Guessable addresses that used to 404 (Dec 20): the /convert/*
+      // family, /api-docs, and /pricing. Each lands on the real page
+      // that matches the intent. Preventive only: a re-check of Search
+      // Console the same day showed Google is not surfacing these, so
+      // no impressions are claimed for them.
       { source: "/convert", destination: "/", permanent: true },
       { source: "/convert/png-to-svg", destination: "/", permanent: true },
       { source: "/convert/jpg-to-svg", destination: "/jpg-to-svg", permanent: true },
