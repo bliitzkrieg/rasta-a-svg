@@ -29,7 +29,7 @@ export default function ChangelogPage() {
     <ArticleLayout
       title="Changelog"
       lede="What changed on PNG2SVG.IO and when. The converter and the site are maintained in the open, and this page is updated with every release."
-      updated="December 20, 2026"
+      updated="December 23, 2026"
       crumbs={[{ label: "Home", href: "/" }, { label: "Changelog" }]}
       jsonLd={jsonLd}
       related={[
@@ -45,6 +45,15 @@ export default function ChangelogPage() {
         },
       ]}
     >
+      <h2>December 23, 2026</h2>
+      <ul>
+        <li>
+          Sitemap freshness dates corrected for the homepage and the
+          guides index: both changed on December 17 when the agent guide
+          links went in, but the sitemap still carried October dates.
+        </li>
+      </ul>
+
       <h2>December 20, 2026</h2>
       <ul>
         <li>
