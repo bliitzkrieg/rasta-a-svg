@@ -53,6 +53,16 @@ const nextConfig: NextConfig = {
       { source: "/convert/:path*", destination: "/", permanent: true },
       { source: "/api-docs", destination: "/guides/for-ai-agents", permanent: true },
       { source: "/pricing", destination: "/faq", permanent: true },
+      // More guessable addresses that used to 404 (Dec 25): the full
+      // converter name under /tools, and the how-to guide under /blog.
+      // Preventive only: exact-page checks in Search Console the same
+      // day showed no impressions for either, so none are claimed.
+      { source: "/tools/png-to-svg-converter", destination: "/", permanent: true },
+      {
+        source: "/blog/how-to-convert-png-to-svg",
+        destination: "/guides/how-to-convert-png-to-svg",
+        permanent: true,
+      },
     ];
   },
   async headers() {
