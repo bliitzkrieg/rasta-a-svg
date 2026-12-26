@@ -63,6 +63,16 @@ const nextConfig: NextConfig = {
         destination: "/guides/how-to-convert-png-to-svg",
         permanent: true,
       },
+      // More guessable addresses that used to 404 (Dec 26): the full
+      // converter name at the root, and the vector wording people use
+      // for the image converter. Preventive only, no impressions claimed.
+      { source: "/png-to-svg-converter", destination: "/", permanent: true },
+      {
+        source: "/image-to-vector",
+        destination: "/image-to-svg",
+        permanent: true,
+      },
+      { source: "/svg-converter", destination: "/image-to-svg", permanent: true },
     ];
   },
   async headers() {

@@ -29,7 +29,7 @@ export default function ChangelogPage() {
     <ArticleLayout
       title="Changelog"
       lede="What changed on PNG2SVG.IO and when. The converter and the site are maintained in the open, and this page is updated with every release."
-      updated="December 25, 2026"
+      updated="December 26, 2026"
       crumbs={[{ label: "Home", href: "/" }, { label: "Changelog" }]}
       jsonLd={jsonLd}
       related={[
@@ -45,6 +45,16 @@ export default function ChangelogPage() {
         },
       ]}
     >
+      <h2>December 26, 2026</h2>
+      <ul>
+        <li>
+          More guessed addresses now land on the real pages: the full
+          converter name at the root goes to the converter, and the
+          image to vector and SVG converter names go to the image
+          converter, instead of returning a not found page.
+        </li>
+      </ul>
+
       <h2>December 25, 2026</h2>
       <ul>
         <li>
