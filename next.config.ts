@@ -73,6 +73,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/svg-converter", destination: "/image-to-svg", permanent: true },
+      // More guessable addresses that used to 404 (Dec 27): the WebP
+      // sibling of /jpg-to-svg (WebP is an accepted input), and the
+      // plain vectorizer name. Preventive only, no impressions claimed.
+      { source: "/webp-to-svg", destination: "/image-to-svg", permanent: true },
+      { source: "/vectorizer", destination: "/", permanent: true },
     ];
   },
   async headers() {

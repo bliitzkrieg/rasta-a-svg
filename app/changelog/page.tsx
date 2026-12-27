@@ -29,7 +29,7 @@ export default function ChangelogPage() {
     <ArticleLayout
       title="Changelog"
       lede="What changed on PNG2SVG.IO and when. The converter and the site are maintained in the open, and this page is updated with every release."
-      updated="December 26, 2026"
+      updated="December 27, 2026"
       crumbs={[{ label: "Home", href: "/" }, { label: "Changelog" }]}
       jsonLd={jsonLd}
       related={[
@@ -45,6 +45,17 @@ export default function ChangelogPage() {
         },
       ]}
     >
+      <h2>December 27, 2026</h2>
+      <ul>
+        <li>
+          Two more guessed addresses now land on the real pages: the
+          WebP to SVG name goes to the image converter, since WebP is
+          an accepted input just like JPG, and the plain vectorizer
+          name goes to the converter, instead of returning a not
+          found page.
+        </li>
+      </ul>
+
       <h2>December 26, 2026</h2>
       <ul>
         <li>
