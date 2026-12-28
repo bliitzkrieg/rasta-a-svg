@@ -78,6 +78,12 @@ const nextConfig: NextConfig = {
       // plain vectorizer name. Preventive only, no impressions claimed.
       { source: "/webp-to-svg", destination: "/image-to-svg", permanent: true },
       { source: "/vectorizer", destination: "/", permanent: true },
+      // More guessable addresses that used to 404 (Dec 28): the image
+      // converter name, the logo vectorizer name, and the free PNG to
+      // SVG name. Preventive only, no impressions claimed.
+      { source: "/image-converter", destination: "/image-to-svg", permanent: true },
+      { source: "/logo-vectorizer", destination: "/", permanent: true },
+      { source: "/free-png-to-svg", destination: "/", permanent: true },
     ];
   },
   async headers() {
