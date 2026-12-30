@@ -92,6 +92,18 @@ const nextConfig: NextConfig = {
       { source: "/vectorize-image", destination: "/image-to-svg", permanent: true },
       { source: "/eps-converter", destination: "/png-to-eps", permanent: true },
       { source: "/dxf-converter", destination: "/png-to-dxf", permanent: true },
+      // More guessable addresses that used to 404 (Dec 30): the
+      // vectorize verb with PNG, the logo to SVG name, and the plain
+      // convert and PNG converter names. Preventive only, no
+      // impressions claimed.
+      { source: "/vectorize-png", destination: "/", permanent: true },
+      { source: "/logo-to-svg", destination: "/logo-to-vector", permanent: true },
+      {
+        source: "/convert-image-to-svg",
+        destination: "/image-to-svg",
+        permanent: true,
+      },
+      { source: "/png-converter", destination: "/", permanent: true },
     ];
   },
   async headers() {
