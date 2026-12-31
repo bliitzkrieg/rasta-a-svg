@@ -104,6 +104,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/png-converter", destination: "/", permanent: true },
+      // More guessable addresses that used to 404 (Dec 31): the trace
+      // wording people use for vectorizing, and the logo names beside
+      // /logo-to-vector. Preventive only, no impressions claimed.
+      { source: "/trace-image", destination: "/image-to-svg", permanent: true },
+      { source: "/image-tracer", destination: "/image-to-svg", permanent: true },
+      { source: "/vectorize-logo", destination: "/logo-to-vector", permanent: true },
+      { source: "/logo-converter", destination: "/logo-to-vector", permanent: true },
     ];
   },
   async headers() {
