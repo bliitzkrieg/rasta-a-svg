@@ -111,6 +111,13 @@ const nextConfig: NextConfig = {
       { source: "/image-tracer", destination: "/image-to-svg", permanent: true },
       { source: "/vectorize-logo", destination: "/logo-to-vector", permanent: true },
       { source: "/logo-converter", destination: "/logo-to-vector", permanent: true },
+      // More guessable addresses that used to 404 (Jan 1): the online
+      // wording for the converter, and the plain convert-to and maker
+      // names. Preventive only, no impressions claimed.
+      { source: "/png-to-svg-online", destination: "/", permanent: true },
+      { source: "/online-png-to-svg", destination: "/", permanent: true },
+      { source: "/convert-to-svg", destination: "/image-to-svg", permanent: true },
+      { source: "/vector-converter", destination: "/image-to-svg", permanent: true },
     ];
   },
   async headers() {
